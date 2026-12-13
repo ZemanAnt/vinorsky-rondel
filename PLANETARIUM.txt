@@ -1,0 +1,1 @@
+Epocha 5000–4500 BCE. 40 jasných hvězd; orientační J2000 souřadnice, konstantní precese a lineární vlastní pohyb 11 hvězd (mas/rok, zaokrouhlené pracovní hodnoty). Není přesná efemerida. Měsíc a Slunce nadále používají původní aproximaci. Babylon vyžaduje instalaci knihovny.

@@ -1,0 +1,11 @@
+{
+  "name": "vinor-babylon",
+  "version": "2.8.0",
+  "private": true,
+  "dependencies": {
+    "babylonjs": "8.0.0"
+  },
+  "scripts": {
+    "prepare-engine": "node prepare-engine.cjs"
+  }
+}

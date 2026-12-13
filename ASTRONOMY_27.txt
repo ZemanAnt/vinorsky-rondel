@@ -1,0 +1,1 @@
+Vondrak, Capitaine, Wallace 2011 A&A 534 A22; corrigendum 2012 A&A 541 C1. Numerical series implemented in JS; coefficients checked against https://jacobwilliams.github.io/astro-fortran/proc/ltpequ.html and ltpecl.html. Refraction and extinction calculator separate from visibility tests. No lunar ephemerides. No independent validation of historical positions or Babylon rendering.

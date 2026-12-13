@@ -1,0 +1,1 @@
+2.8: 56 orientačních katalogových hvězd; nové položky zaokrouhlené J2000 bez vlastního pohybu. Validační laboratoř používá epochální obliquitu, refrakci a prahovou extinkci. Lunární extrémy jsou obálky, nikoli efemeridy. Bez ověření proti nezávislým datům a bez vizuálního testu Babylon.js.

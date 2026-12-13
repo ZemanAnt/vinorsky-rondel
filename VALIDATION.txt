@@ -1,0 +1,1 @@
+2.6.0: společný profil laboratoře, test průhledu ze středu, rotační nulový model, geometrická ranní okna hvězdy. Precese zůstává aproximací. Babylon vizuálně neověřen. Referenční budoucí model: Vondrák et al. 2011 DOI 10.1051/0004-6361/201117274.

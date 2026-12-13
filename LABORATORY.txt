@@ -1,0 +1,1 @@
+2.5: profil horizontu po azimutech, scénáře nejistoty os, sluneční průsečíky a lunární obálky; export JSON. Samostatná azimutová analýza, bez refrakce, paralaxy a geometrických překážek. Původní laboratoře zachovány.
