@@ -10,6 +10,23 @@ function build(m,x,y,z,L,W,api){
  const panel=(a,b,c,d,col=clay,k=8)=>m.quad(A(...a),A(...b),A(...c),A(...d),col,k);
  const hash=(i,j)=>{let v=Math.sin(i*127.1+j*311.7+L*17.3)*43758.5453;return v-Math.floor(v)};
  const door=-2,half=.48;
+ const cord=rgb('85704a');
+ function binding(u,h,v,r){
+  for(let j=0;j<3;j++)for(let i=0;i<8;i++){
+   const a=i*Math.PI/4,b=(i+1)*Math.PI/4,yy=h+(j-1)*.025;
+   limb(m,A(u+Math.cos(a)*r,yy,v+Math.sin(a)*r),A(u+Math.cos(b)*r,yy+.003,v+Math.sin(b)*r),.009,.009,cord,4,1);
+  }
+ }
+ // Hypothetical exposed woven repair panels, not evidence of exact wall finish.
+ for(const side of [-1,1]){
+ const u0=L/2-1.05,zz=side*(W/2+.045);
+ for(let i=0;i<6;i++){const u=u0+i*.14;beam([u,.03,zz],[u,.39,zz],.018,.014);}
+ for(let j=0;j<5;j++)for(let i=0;i<5;i++){
+ const u=u0+i*.14,h=.065+j*.067,off=side*.018*((i+j)%2?1:-1);
+ beam([u,h,zz+off],[u+.14,h+.008,zz-off],.012,.011);
+ }
+ }
+
  for(const sign of [-1,1]){
   const zz=sign*W/2;
   for(let i=0;i<Math.ceil(L/.42);i++){
@@ -70,7 +87,7 @@ function build(m,x,y,z,L,W,api){
  for(let u=-L/2;u<=L/2+.001;u+=L/Math.ceil(L/1.55)){
   beam([u,0,0],[u,ridge,0],.13,.09);
   for(let sign of [-1,1])beam([u,wall-.02,sign*W/2],[u,ridge,0],.095,.06);
-  beam([u,wall,-W/2],[u,wall,W/2],.085);
+  beam([u,wall,-W/2],[u,wall,W/2],.085);binding(u,ridge-.10,0,.115);for(const side of [-1,1])binding(u,wall-.04,side*W/2,.105);
  }
  beam([-L/2-.4,ridge,0],[L/2+.4,ridge,0],.12,.10);
  // Hypothetical roof purlins and diagonal bracing.
@@ -104,5 +121,5 @@ function build(m,x,y,z,L,W,api){
   panel([u,ridge+.24,0],[u+.18,ridge+.24,0],[u+.18,ridge+.18,.21],[u,ridge+.18,.21],tint(straw,.85+.3*hash(i,45)),9);
  }
 }
-global.VinorSettlement={layout,build,version:'3.2.1'};
+global.VinorSettlement={layout,build,version:'3.2.2'};
 })(window);
