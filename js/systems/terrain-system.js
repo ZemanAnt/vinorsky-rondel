@@ -1,10 +1,18 @@
-/* v2.10.3 – terrain surface classification; visual only. */
+/* v2.10.4 – terrain surface classification; visual only. */
 (function(root){
 "use strict";
 function surface(x,z,depth,gateDistance,path,field){
- if(depth < -0.035) return 7;
- if(path || field || (gateDistance<1.35 && Math.hypot(x,z)<65)) return 6;
+ const edge=.5+.25*Math.sin(x*4.1+z*2.7)+.25*Math.sin(z*7.3-x*3.2);
+ if(depth < -0.025-edge*.045) return 7;
+ if(path || field || (gateDistance<1.05+edge*.65 && Math.hypot(x,z)<65)) return 6;
  return 0;
+}
+function tint(x,z,depth,gateDistance){
+ const broad=.5+.25*Math.sin(x*.31+z*.17)+.25*Math.sin(z*.43-x*.22);
+ const fine=.5+.5*Math.sin(x*3.7+Math.sin(z*4.1))*Math.cos(z*2.9);
+ const edge=Math.max(0,1-Math.abs(gateDistance-1.35)/.8);
+ const shade=.91+.13*broad+.045*fine-.045*edge;
+ return [shade,shade*(1-.025*edge),shade*(1-.045*edge)];
 }
 function material(B,scene,k){
  const m=new B.PBRMaterial("terrain-"+k,scene);
@@ -44,5 +52,5 @@ function material(B,scene,k){
  });
  return m;
 }
-root.VinorTerrain=Object.freeze({surface,material,version:"2.10.3"});
+root.VinorTerrain=Object.freeze({surface,tint,material,version:"2.10.4"});
 })(typeof window!=="undefined"?window:globalThis);
