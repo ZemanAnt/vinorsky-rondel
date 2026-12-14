@@ -1,0 +1,2 @@
+v3.5.1 – WebGL Stability & Anti-Jitter
+Native WebGL: disabled temporal projection jitter and history blending; HDR retained. Paused cinematic no longer requests frames continuously. No asset changes. Browser/GPU visual verification required.
