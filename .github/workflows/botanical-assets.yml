@@ -1,0 +1,29 @@
+name: Botanical asset deployment
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/botanical-assets.yml'
+      - 'scripts/fetch-botanical-assets.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: botanical-assets
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/fetch-botanical-assets.mjs
+      - name: Save validated models
+        run: |
+          git add assets/models/trees/*.glb
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Install validated botanical GLB assets"
+          git push
