@@ -72,6 +72,17 @@ function build(m,x,y,z,L,W,api){
  }
  for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;panel([u+Math.cos(a)*r*.65,h,v+Math.sin(a)*r*.65],[u+Math.cos(b)*r*.65,h,v+Math.sin(b)*r*.65],[u+Math.cos(b)*r*.52,h-.035,v+Math.sin(b)*r*.52],[u+Math.cos(a)*r*.52,h-.035,v+Math.sin(a)*r*.52],dark,10);}
  }
+ // Household objects: illustrative regional Neolithic forms, not excavated house inventories.
+ const stone=rgb('77796b'), grain=rgb('c5a36a'), basket=rgb('947449');
+ const workU=L*.32,workV=-W/2+.85;
+ box(m,x+workU,y+.12,z+workV,.65,.22,.38,stone,13);
+ limb(m,A(workU-.22,.26,workV),A(workU+.22,.26,workV),.075,.065,tint(stone,.8),13,10);
+ for(let i=0;i<24;i++){let a=hash(i,181)*6.283,r=hash(i,182)*.15;box(m,x+workU+Math.cos(a)*r,y+.24,z+workV+Math.sin(a)*r,.018,.012,.009,grain,13);}
+ const bu=-L*.32,bv=W/2-.65;
+ for(let j=0;j<8;j++)for(let i=0;i<16;i++){let a=i*Math.PI/8,b=(i+1)*Math.PI/8,h=.035+j*.034,r=.19+j*.009;limb(m,A(bu+r*Math.cos(a),h,bv+r*Math.sin(a)),A(bu+r*Math.cos(b),h,bv+r*Math.sin(b)),.018,.018,tint(basket,.8+.3*hash(i,j+190)),12,6);}
+ for(let i=0;i<18;i++){let a=i*Math.PI/9;limb(m,A(bu+.19*Math.cos(a),.02,bv+.19*Math.sin(a)),A(bu+.26*Math.cos(a),.29,bv+.26*Math.sin(a)),.009,.009,basket,12,5);}
+ if(L>12){box(m,x+L*.32,y+.39,z+W/2-.65,.24,.055,.10,stone,13);beam([L*.32-.2,.41,W/2-.65],[L*.32+.25,.41,W/2-.65],.025);}
+ else {vessel(L*.32,W/2-.65,.28,.45);}
  const hearthX=L*.16;
  for(let i=0;i<4;i++){const a=i*Math.PI/4;beam([hearthX-.27*Math.cos(a),.045,-.27*Math.sin(a)],[hearthX+.27*Math.cos(a),.08,.27*Math.sin(a)],.035,.025);}
  const mat=rgb('aa925e');
@@ -128,5 +139,5 @@ function build(m,x,y,z,L,W,api){
   panel([u,ridge+.24,0],[u+.18,ridge+.24,0],[u+.18,ridge+.18,.21],[u,ridge+.18,.21],tint(straw,.85+.3*hash(i,45)),9);
  }
 }
-global.VinorSettlement={layout,build,version:'3.2.4'};
+global.VinorSettlement={layout,build,version:'3.2.6'};
 })(window);
