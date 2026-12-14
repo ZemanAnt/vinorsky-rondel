@@ -84,6 +84,10 @@ function build(m,x,y,z,L,W,api){
  for(let sign of [-1,1]){
   const roof=(u,t,extra=0)=>[u,ridge+.12-(ridge-wall+.20)*t+extra,sign*eave*t];
   panel(roof(-span/2,0),roof(span/2,0),roof(span/2,1),roof(-span/2,1),tint(straw,.85),9);
+ // Thick eaves and gable edges, hypothetical thatch construction.
+ for(let i=0;i<Math.ceil(span/.18);i++){const u=-span/2+i*.18,v=Math.min(span/2,u+.18),h=.14+.07*hash(i,145);panel(roof(u,1,.045),roof(v,1,.045),roof(v,1,-h),roof(u,1,-h),tint(straw,.64+.24*hash(i,146)),9);}
+ for(const u of [-span/2,span/2])for(let j=0;j<12;j++){const a=j/12,b=(j+1)/12;panel(roof(u,a,.035),roof(u,b,.035),roof(u,b,-.15),roof(u,a,-.15),tint(straw,.72+.18*hash(j,147)),9);}
+
   // Overlapping thatch courses, varying bundle widths and irregular eaves.
   const rows=9, cols=Math.ceil(span/.19);
   for(let j=rows-1;j>=0;j--)for(let i=0;i<cols;i++){
@@ -100,5 +104,5 @@ function build(m,x,y,z,L,W,api){
   panel([u,ridge+.24,0],[u+.18,ridge+.24,0],[u+.18,ridge+.18,.21],[u,ridge+.18,.21],tint(straw,.85+.3*hash(i,45)),9);
  }
 }
-global.VinorSettlement={layout,build,version:'3.2.0'};
+global.VinorSettlement={layout,build,version:'3.2.1'};
 })(window);
