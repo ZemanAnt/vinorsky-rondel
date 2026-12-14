@@ -64,13 +64,21 @@ function build(m,x,y,z,L,W,api){
  // Hypothetical domestic furnishings; all dimensions in metres.
  const earth=rgb('70543b'),pottery=rgb('946344'),ash=rgb('51483b');
  function vessel(u,v,r,h){
- const rings=[[0,.48],[.12,.78],[.48,1],[.8,.85],[1,.65]];
- for(let j=0;j<rings.length-1;j++)for(let i=0;i<16;i++){
- const a=i*Math.PI/8,b=(i+1)*Math.PI/8;
+ const type=h/r>2.3?0:h/r>1.7?1:2;
+ const rings=[[[0,.48],[.12,.78],[.48,1],[.8,.85],[1,.65]],[[0,.46],[.18,.72],[.58,1],[.86,.94],[1,.82]],[[0,.45],[.22,.72],[.7,.96],[1,1]]][type];
+ const n=32, rim=rings[rings.length-1][1], clayColor=tint(pottery,.85+.25*hash(Math.round(u*100),220));
  const p=(k,t)=>[u+Math.cos(t)*r*rings[k][1],rings[k][0]*h,v+Math.sin(t)*r*rings[k][1]];
- panel(p(j,a),p(j,b),p(j+1,b),p(j+1,a),tint(pottery,.84+.24*hash(i,j+72)),10);
+ for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++){
+ const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;
+ panel(p(j,a),p(j,b),p(j+1,b),p(j+1,a),tint(clayColor,.94+.12*hash(i,j+72)),10);
  }
- for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;panel([u+Math.cos(a)*r*.65,h,v+Math.sin(a)*r*.65],[u+Math.cos(b)*r*.65,h,v+Math.sin(b)*r*.65],[u+Math.cos(b)*r*.52,h-.035,v+Math.sin(b)*r*.52],[u+Math.cos(a)*r*.52,h-.035,v+Math.sin(a)*r*.52],dark,10);}
+ for(let i=0;i<n;i++){const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;const inner=(t,hh,rr)=>[u+Math.cos(t)*r*rr,hh,v+Math.sin(t)*r*rr];
+ panel(inner(a,h,rim),inner(b,h,rim),inner(b,h-.015,rim*.86),inner(a,h-.015,rim*.86),clayColor,10);
+ panel(inner(a,h-.015,rim*.86),inner(b,h-.015,rim*.86),inner(b,h*.55,.45),inner(a,h*.55,.45),dark,10);
+ m.tri(A(u,h*.55,v),A(...inner(a,h*.55,.45)),A(...inner(b,h*.55,.45)),dark,10,[0,1,0]);
+ }
+ // Dark surface marks approximate paired impressed strokes; not actual carved cavities.
+ if(type!==2){const mark=tint(clayColor,.48);for(let i=0;i<32;i++){const t=i*2*Math.PI/32;for(let pair=0;pair<2;pair++){const a=t+pair*.035,hh=.56+.07*(i%4<2?i%4:3-i%4);const point=(ang,f)=>{let j=0;while(j<rings.length-2&&f>rings[j+1][0])j++;let k=(f-rings[j][0])/(rings[j+1][0]-rings[j][0]);let rr=r*(rings[j][1]*(1-k)+rings[j+1][1]*k)+.002;return [u+Math.cos(ang)*rr,h*f,v+Math.sin(ang)*rr]};panel(point(a,hh),point(a+.019,hh),point(a+.027,hh+.028),point(a+.008,hh+.028),mark,10);}}}
  }
  // Household objects: illustrative regional Neolithic forms, not excavated house inventories.
  const stone=rgb('77796b'), grain=rgb('c5a36a'), basket=rgb('947449');
@@ -139,5 +147,5 @@ function build(m,x,y,z,L,W,api){
   panel([u,ridge+.24,0],[u+.18,ridge+.24,0],[u+.18,ridge+.18,.21],[u,ridge+.18,.21],tint(straw,.85+.3*hash(i,45)),9);
  }
 }
-global.VinorSettlement={layout,build,version:'3.2.6'};
+global.VinorSettlement={layout,build,version:'3.2.7'};
 })(window);
