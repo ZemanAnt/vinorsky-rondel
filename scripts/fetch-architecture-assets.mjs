@@ -12,8 +12,10 @@ for(const id of ids){
  const maps=[['diff','diff'],['nor_gl','nor_gl'],['rough','rough']];
  const staged=[];
  for(const [key,suffix] of maps){
- const variants=files[key]?.['1k'];
- const url=variants?.png?.url||variants?.jpg?.url;
+ const actual=Object.keys(files).find(k=>k.toLowerCase()===key||k.toLowerCase().endsWith('_'+key)|| (key==='diff'&&/diffuse|albedo|base.?color/i.test(k)));
+ const variants=files[actual]?.['1k'];
+ console.log(id,key,'available:',Object.keys(files),'formats:',Object.keys(variants||{}));
+ const url=variants?.png?.url||variants?.jpg?.url||variants?.jpeg?.url;
  const ext=variants?.png?.url?'png':'jpg';
  if(!url||!url.startsWith('https://'))throw Error('Missing '+key);
  const r=await fetch(url,{signal:AbortSignal.timeout(30000)});
