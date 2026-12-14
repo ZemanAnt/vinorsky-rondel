@@ -14,6 +14,12 @@ function tint(x,z,depth,gateDistance){
  const shade=.91+.13*broad+.045*fine-.045*edge;
  return [shade,shade*(1-.025*edge),shade*(1-.045*edge)];
 }
+function tint(x,z){
+ const broad=Math.sin(x*.17+z*.12)*Math.cos(z*.21-x*.09);
+ const fine=Math.sin(x*2.7+z*1.9)*Math.cos(z*3.1-x*2.2);
+ const f=.94+.055*broad+.025*fine;
+ return [f,f*(1+.025*broad),f*(1-.025*broad)];
+}
 function material(B,scene,k){
  const m=new B.PBRMaterial("terrain-"+k,scene);
  m.albedoColor=B.Color3.White();m.metallic=0;m.roughness=.96;
