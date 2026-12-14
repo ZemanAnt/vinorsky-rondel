@@ -6,8 +6,8 @@ function build(m,x,y,z,L,W,api){
  const {rgb,tint,limb,box}=api, wall=2.2,ridge=4.5;
  const wood=rgb('695039'),clay=rgb('a98b66'),straw=rgb('9e884e'),dark=rgb('4d3a26');
  const A=(u,v,w)=>[x+u,y+v,z+w];
- const beam=(a,b,r=.075,r2=r)=>limb(m,A(...a),A(...b),r,r2,wood,7,1);
- const panel=(a,b,c,d,col=clay,k=2)=>m.quad(A(...a),A(...b),A(...c),A(...d),col,k);
+ const beam=(a,b,r=.075,r2=r)=>limb(m,A(...a),A(...b),r,r2,wood,7,7);
+ const panel=(a,b,c,d,col=clay,k=8)=>m.quad(A(...a),A(...b),A(...c),A(...d),col,k);
  const hash=(i,j)=>{let v=Math.sin(i*127.1+j*311.7+L*17.3)*43758.5453;return v-Math.floor(v)};
  const door=-2,half=.48;
  for(const sign of [-1,1]){
@@ -29,7 +29,7 @@ function build(m,x,y,z,L,W,api){
  for(let sign of [-1,1]){
   const xx=sign*L/2;
   panel([xx,0,-W/2],[xx,0,W/2],[xx,wall,W/2],[xx,wall,-W/2]);
-  m.tri(A(xx,wall,-W/2),A(xx,wall,W/2),A(xx,ridge,0),tint(clay,.91),2);
+  m.tri(A(xx,wall,-W/2),A(xx,wall,W/2),A(xx,ridge,0),tint(clay,.91),8);
   for(let j=-2;j<=2;j++){let v=j*W/4,h=ridge-(ridge-wall)*Math.abs(v)/(W/2);beam([xx,0,v],[xx,h,v],.09,.065)}
  }
  for(let u of [door-half,door+half])beam([u,0,W/2+.035],[u,1.93,W/2+.035],.11);
@@ -41,7 +41,7 @@ function build(m,x,y,z,L,W,api){
  for(let i=0;i<Math.ceil(L/.35);i++){
  const u=-L/2+i*.35;if(sign===1&&Math.abs(u-door)<half+.25)continue;
  const h=.12+.15*hash(i,61);
- panel([u,.015,zz],[Math.min(u+.35,L/2),.015,zz],[Math.min(u+.35,L/2),h,zz],[u,h,zz],tint(clay,.65+.12*hash(i,62)),2);
+ panel([u,.015,zz],[Math.min(u+.35,L/2),.015,zz],[Math.min(u+.35,L/2),h,zz],[u,h,zz],tint(clay,.65+.12*hash(i,62)),8);
  }
  }
  // Hypothetical domestic furnishings; all dimensions in metres.
@@ -51,9 +51,9 @@ function build(m,x,y,z,L,W,api){
  for(let j=0;j<rings.length-1;j++)for(let i=0;i<16;i++){
  const a=i*Math.PI/8,b=(i+1)*Math.PI/8;
  const p=(k,t)=>[u+Math.cos(t)*r*rings[k][1],rings[k][0]*h,v+Math.sin(t)*r*rings[k][1]];
- panel(p(j,a),p(j,b),p(j+1,b),p(j+1,a),tint(pottery,.84+.24*hash(i,j+72)),2);
+ panel(p(j,a),p(j,b),p(j+1,b),p(j+1,a),tint(pottery,.84+.24*hash(i,j+72)),10);
  }
- for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;panel([u+Math.cos(a)*r*.65,h,v+Math.sin(a)*r*.65],[u+Math.cos(b)*r*.65,h,v+Math.sin(b)*r*.65],[u+Math.cos(b)*r*.52,h-.035,v+Math.sin(b)*r*.52],[u+Math.cos(a)*r*.52,h-.035,v+Math.sin(a)*r*.52],dark,2);}
+ for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;panel([u+Math.cos(a)*r*.65,h,v+Math.sin(a)*r*.65],[u+Math.cos(b)*r*.65,h,v+Math.sin(b)*r*.65],[u+Math.cos(b)*r*.52,h-.035,v+Math.sin(b)*r*.52],[u+Math.cos(a)*r*.52,h-.035,v+Math.sin(a)*r*.52],dark,10);}
  }
  const hearthX=L*.16;
  for(let i=0;i<20;i++){const a=i*Math.PI/10,b=(i+1)*Math.PI/10;m.tri(A(hearthX,.018,0),A(hearthX+.57*Math.cos(a),.018,.43*Math.sin(a)),A(hearthX+.57*Math.cos(b),.018,.43*Math.sin(b)),tint(ash,.8+.3*hash(i,82)),2,[0,1,0]);}
@@ -66,7 +66,7 @@ function build(m,x,y,z,L,W,api){
  for(let i=0;i<5;i++){const u=-L*.3+i*.14;beam([u,.12,-W/2-.55],[u+.7,.12,-W/2-.55],.065);}
  vessel(door+.9,W/2+.65,.22,.38);
  // Open entrance; dark interior floor, not a painted black door.
- box(m,x,y-.045,z,L-.14,.045,W-.12,dark,2);
+ box(m,x,y-.045,z,L-.14,.045,W-.12,dark,8);
  for(let u=-L/2;u<=L/2+.001;u+=L/Math.ceil(L/1.55)){
   beam([u,0,0],[u,ridge,0],.13,.09);
   for(let sign of [-1,1])beam([u,wall-.02,sign*W/2],[u,ridge,0],.095,.06);
@@ -76,21 +76,21 @@ function build(m,x,y,z,L,W,api){
  const eave=W/2+.53, span=L+.9;
  for(let sign of [-1,1]){
   const roof=(u,t,extra=0)=>[u,ridge+.12-(ridge-wall+.20)*t+extra,sign*eave*t];
-  panel(roof(-span/2,0),roof(span/2,0),roof(span/2,1),roof(-span/2,1),tint(straw,.85),4);
+  panel(roof(-span/2,0),roof(span/2,0),roof(span/2,1),roof(-span/2,1),tint(straw,.85),9);
   // Overlapping thatch courses, varying bundle widths and irregular eaves.
   const rows=9, cols=Math.ceil(span/.19);
   for(let j=rows-1;j>=0;j--)for(let i=0;i<cols;i++){
    const u=-span/2+i*span/cols,u1=u+span/cols+.018,t0=j/rows,t1=Math.min(1.035+.022*(hash(i,90)-.5),(j+1.6)/rows),h=.035+.02*hash(i,j);
    const col=tint(straw,.78+.27*hash(i,j+13)+.08*Math.sin(i*.27+j*.8));
-   panel(roof(u,t0,h),roof(u1,t0,h),roof(u1,t1,h+.015),roof(u,t1,h+.015),col,4);
+   panel(roof(u,t0,h),roof(u1,t0,h),roof(u1,t1,h+.015),roof(u,t1,h+.015),col,9);
    for(let f=0;f<3;f++){const mid=u+.025+f*.048,shift=(hash(i*3+f,j)-.5)*.045; m.tri(A(...roof(mid,t0,h+.012)),A(...roof(mid+shift+.009,t1,h+.024)),A(...roof(mid+shift-.009,t1,h+.024)),tint(col,.85+.25*hash(i*3+f,j+5)),4)}
-   if(j===rows-1){const end=1.015+.025*hash(i,71);panel(roof(u,.985,h),roof(u1,.985,h),roof(u1,end,h-.035),roof(u,end,h-.035),tint(col,.78),4);}
+   if(j===rows-1){const end=1.015+.025*hash(i,71);panel(roof(u,.985,h),roof(u1,.985,h),roof(u1,end,h-.035),roof(u,end,h-.035),tint(col,.78),9);}
   }
  }
  for(let i=0;i<Math.ceil(span/.17);i++){
   let u=-span/2+i*.17;
-  panel([u,ridge+.18,-.21],[u+.18,ridge+.18,-.21],[u+.18,ridge+.24,0],[u,ridge+.24,0],tint(straw,.85+.3*hash(i,44)),4);
-  panel([u,ridge+.24,0],[u+.18,ridge+.24,0],[u+.18,ridge+.18,.21],[u,ridge+.18,.21],tint(straw,.85+.3*hash(i,45)),4);
+  panel([u,ridge+.18,-.21],[u+.18,ridge+.18,-.21],[u+.18,ridge+.24,0],[u,ridge+.24,0],tint(straw,.85+.3*hash(i,44)),9);
+  panel([u,ridge+.24,0],[u+.18,ridge+.24,0],[u+.18,ridge+.18,.21],[u,ridge+.18,.21],tint(straw,.85+.3*hash(i,45)),9);
  }
 }
 global.VinorSettlement={layout,build};
