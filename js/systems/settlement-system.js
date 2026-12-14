@@ -97,6 +97,7 @@ function build(m,x,y,z,L,W,api){
  for(let i=0;i<Math.ceil(L/.42);i++){const u=-L/2+i*.42;if(sign===1&&Math.abs(u-door)<half+.25)continue;const h=.16+.18*hash(i,120);for(let j=0;j<3;j++){const v=sign*(W/2+.023+j*.004);beam([u,.04+j*.055,v],[Math.min(u+.29,L/2),Math.min(h,.11+j*.055),v],.012,.009);}}
  }
 
+ if(api.hideRoof)return;
  const eave=W/2+.53, span=L+.9;
  for(let sign of [-1,1]){
   const roof=(u,t,extra=0)=>[u,ridge+.12-(ridge-wall+.20)*t+extra,sign*eave*t];
@@ -121,5 +122,5 @@ function build(m,x,y,z,L,W,api){
   panel([u,ridge+.24,0],[u+.18,ridge+.24,0],[u+.18,ridge+.18,.21],[u,ridge+.18,.21],tint(straw,.85+.3*hash(i,45)),9);
  }
 }
-global.VinorSettlement={layout,build,version:'3.2.2'};
+global.VinorSettlement={layout,build,version:'3.2.3'};
 })(window);
