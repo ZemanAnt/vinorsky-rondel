@@ -1,4 +1,4 @@
-/* v2.10.6 – terrain surface classification; visual only. */
+/* v3.1.0 – terrain surface classification; visual only. */
 (function(root){
 "use strict";
 function surface(x,z,depth,gateDistance,path,field){
@@ -7,34 +7,30 @@ function surface(x,z,depth,gateDistance,path,field){
  if(path || field || (gateDistance<1.05+edge*.65 && Math.hypot(x,z)<65)) return 6;
  return 0;
 }
-function tint(x,z,depth,gateDistance){
- const broad=.5+.25*Math.sin(x*.31+z*.17)+.25*Math.sin(z*.43-x*.22);
- const fine=.5+.5*Math.sin(x*3.7+Math.sin(z*4.1))*Math.cos(z*2.9);
+function noise(x,z){const ix=Math.floor(x),iz=Math.floor(z),fx=x-ix,fz=z-iz;const h=(a,b)=>{let n=Math.imul(a,374761393)+Math.imul(b,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295};const u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);return (h(ix,iz)*(1-u)+h(ix+1,iz)*u)*(1-v)+(h(ix,iz+1)*(1-u)+h(ix+1,iz+1)*u)*v}
+function tint(x,z,depth=0,gateDistance=100){
+ const broad=noise(x*.09,z*.09),medium=noise(x*.65,z*.65),fine=noise(x*4,z*4);
  const edge=Math.max(0,1-Math.abs(gateDistance-1.35)/.8);
- const shade=.91+.13*broad+.045*fine-.045*edge;
- return [shade,shade*(1-.025*edge),shade*(1-.045*edge)];
-}
-function tint(x,z){
- const broad=Math.sin(x*.17+z*.12)*Math.cos(z*.21-x*.09);
- const fine=Math.sin(x*2.7+z*1.9)*Math.cos(z*3.1-x*2.2);
- const f=.94+.055*broad+.025*fine;
- return [f,f*(1+.025*broad),f*(1-.025*broad)];
+ const shade=.79+.16*broad+.09*medium+.035*fine-.035*edge;
+ const soil=Math.min(1,Math.max(0,-depth*2));
+ return [shade*(1+.035*soil),shade*(1-.055*soil-.025*edge),shade*(1-.10*soil-.045*edge)];
 }
 function material(B,scene,k){
  const m=new B.PBRMaterial("terrain-"+k,scene);
  m.albedoColor=B.Color3.White();m.metallic=0;m.roughness=.96;
  m.backFaceCulling=false;m.useVertexColors=true;m.specularIntensity=.18;
- const n=128, data=new Uint8Array(n*n*4);
+ const n=256, data=new Uint8Array(n*n*4), normal=new Uint8Array(n*n*4), heights=new Float32Array(n*n);
  let seed=8123+k;
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
  const grain=seed/4294967296;
  const wave=.5+.5*Math.sin(2*Math.PI*(y*(k===7?8:3)/n+.12*Math.sin(x*2*Math.PI/n)));
- const v=Math.round(255*(.72+.16*grain+.12*wave));
+ const relief=.45*noise(x/13,y/13)+.25*noise(x/4,y/4)+.20*grain+.10*wave; heights[y*n+x]=relief; const v=Math.round(255*(.59+.40*relief));
  const i=4*(y*n+x);data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;
  }
  m.albedoTexture=B.RawTexture.CreateRGBATexture(data,n,n,scene,true,false,B.Texture.TRILINEAR_SAMPLINGMODE);
  m.albedoTexture.anisotropicFilteringLevel=8;
+ const H=(x,y)=>heights[((y+n)%n)*n+(x+n)%n];for(let y=0;y<n;y++)for(let x=0;x<n;x++){const dx=(H(x-1,y)-H(x+1,y))*.9,dy=(H(x,y-1)-H(x,y+1))*.9,L=Math.hypot(dx,dy,1),i=4*(y*n+x);normal[i]=128+127*dx/L;normal[i+1]=128+127*dy/L;normal[i+2]=128+127/L;normal[i+3]=255;}m.bumpTexture=B.RawTexture.CreateRGBATexture(normal,n,n,scene,true,false,B.Texture.TRILINEAR_SAMPLINGMODE);m.bumpTexture.gammaSpace=false;m.bumpTexture.level=.65;
  const id=k===6?"dirt":"brown_mud_dry";
  const base="https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/"+id+"/"+id;
  let disposed=false;
@@ -51,7 +47,7 @@ function material(B,scene,k){
   if(disposed){for(const r of results)if(r.status==="fulfilled")r.value.dispose();return;}
   const [color,normal,rough]=results;
   if(color.status==="fulfilled"){m.albedoTexture?.dispose();m.albedoTexture=color.value;}
-  if(normal.status==="fulfilled"){m.bumpTexture=normal.value;m.bumpTexture.level=.65;}
+  if(normal.status==="fulfilled"){m.bumpTexture?.dispose();m.bumpTexture=normal.value;m.bumpTexture.level=.65;}
   if(rough.status==="fulfilled"){m.metallicTexture=rough.value;m.metallic=0;m.roughness=1;m.useRoughnessFromMetallicTextureGreen=true;m.useRoughnessFromMetallicTextureAlpha=false;m.useMetallnessFromMetallicTextureBlue=false;}
   m.metadata={terrainAsset:id,loaded:results.map(r=>r.status==="fulfilled")};
   root.dispatchEvent(new Event("vinor-terrain-ready"));
@@ -85,5 +81,5 @@ function meadow({grass,ground,ditch,gateXY,landscapePath,field,quality,rgb}){
  }
  }
 }
-root.VinorTerrain=Object.freeze({surface,tint,material,details,meadow,version:"2.10.6"});
+root.VinorTerrain=Object.freeze({surface,tint,noise,material,details,meadow,version:"3.1.0"});
 })(typeof window!=="undefined"?window:globalThis);
