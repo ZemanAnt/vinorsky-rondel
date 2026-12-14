@@ -1,4 +1,4 @@
-/* v2.10.5 – terrain surface classification; visual only. */
+/* v2.10.6 – terrain surface classification; visual only. */
 (function(root){
 "use strict";
 function surface(x,z,depth,gateDistance,path,field){
@@ -71,5 +71,19 @@ function details({grass,ground,ditch,gateXY,landscapePath,field,quality,blob,rgb
  grass.tri([x-dx,y,z-dz],[x+dx,y,z+dz],[x-dz,y+.009,z+dx],col,2,[0,1,0]);
  }
 }
-root.VinorTerrain=Object.freeze({surface,tint,material,details,version:"2.10.5"});
+function meadow({grass,ground,ditch,gateXY,landscapePath,field,quality,rgb}){
+ let seed=10631;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const count=quality==="mobile"?180:quality==="high"?1200:600;
+ for(let i=0;i<count;i++){
+ const a=rnd()*Math.PI*2,r=29+Math.sqrt(rnd())*42,x=Math.cos(a)*r,z=Math.sin(a)*r;
+ if(ditch(x,z)<-.03||field(x,z)||landscapePath(x,z)||gateXY(x,z)<2.4&&r<65||(x<-38&&x>-80&&z>-40&&z<8))continue;
+ for(let j=0;j<5;j++){
+ const xx=x+(rnd()-.5)*.45,zz=z+(rnd()-.5)*.45,y=ground(xx,zz),t=rnd()*Math.PI*2,h=.18+rnd()*.44,w=.012+rnd()*.018,dx=Math.cos(t)*w,dz=Math.sin(t)*w,bx=Math.sin(t)*h*.35,bz=-Math.cos(t)*h*.35;
+ const col=rgb(["647a3c","83934b","a6a16a"][j%3]);
+ const p=[xx-dx,y,zz-dz],q=[xx+dx,y,zz+dz],u=[xx+bx*.3-dx*.65,y+h*.55,zz+bz*.3-dz*.65],v=[xx+bx*.3+dx*.65,y+h*.55,zz+bz*.3+dz*.65];
+ grass.tri(p,q,v,col,5,[0,1,0]);grass.tri(p,v,u,col,5,[0,1,0]);grass.tri(u,v,[xx+bx,y+h,zz+bz],col,5,[0,1,0]);
+ }
+ }
+}
+root.VinorTerrain=Object.freeze({surface,tint,material,details,meadow,version:"2.10.6"});
 })(typeof window!=="undefined"?window:globalThis);
