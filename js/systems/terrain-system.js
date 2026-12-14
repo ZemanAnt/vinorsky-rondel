@@ -1,4 +1,4 @@
-/* v2.10.2 – terrain surface classification; visual only. */
+/* v2.10.3 – terrain surface classification; visual only. */
 (function(root){
 "use strict";
 function surface(x,z,depth,gateDistance,path,field){
@@ -21,7 +21,28 @@ function material(B,scene,k){
  }
  m.albedoTexture=B.RawTexture.CreateRGBATexture(data,n,n,scene,true,false,B.Texture.TRILINEAR_SAMPLINGMODE);
  m.albedoTexture.anisotropicFilteringLevel=8;
+ const id=k===6?"dirt":"brown_mud_dry";
+ const base="https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/"+id+"/"+id;
+ let disposed=false;
+ m.onDisposeObservable.add(()=>{disposed=true;});
+ function load(suffix,linear){
+  return new Promise((resolve,reject)=>{
+   let t,done=false;
+   const finish=err=>{if(done)return;done=true;clearTimeout(timer);if(err||disposed){t?.dispose();reject(Error(err||"Disposed"));}else resolve(t);};
+   const timer=setTimeout(()=>finish("Timeout"),15000);
+   try{t=new B.Texture(base+suffix,scene,false,false,B.Texture.TRILINEAR_SAMPLINGMODE,()=>Promise.resolve().then(()=>finish()),()=>Promise.resolve().then(()=>finish("Texture unavailable")));t.gammaSpace=!linear;t.anisotropicFilteringLevel=8;}catch(e){finish(e.message);}
+  });
+ }
+ void Promise.allSettled([load("_diff_1k.png",false),load("_nor_gl_1k.png",true),load("_rough_1k.png",true)]).then(results=>{
+  if(disposed){for(const r of results)if(r.status==="fulfilled")r.value.dispose();return;}
+  const [color,normal,rough]=results;
+  if(color.status==="fulfilled"){m.albedoTexture?.dispose();m.albedoTexture=color.value;}
+  if(normal.status==="fulfilled"){m.bumpTexture=normal.value;m.bumpTexture.level=.65;}
+  if(rough.status==="fulfilled"){m.metallicTexture=rough.value;m.metallic=0;m.roughness=1;m.useRoughnessFromMetallicTextureGreen=true;m.useRoughnessFromMetallicTextureAlpha=false;m.useMetallnessFromMetallicTextureBlue=false;}
+  m.metadata={terrainAsset:id,loaded:results.map(r=>r.status==="fulfilled")};
+  root.dispatchEvent(new Event("vinor-terrain-ready"));
+ });
  return m;
 }
-root.VinorTerrain=Object.freeze({surface,material,version:"2.10.2"});
+root.VinorTerrain=Object.freeze({surface,material,version:"2.10.3"});
 })(typeof window!=="undefined"?window:globalThis);
