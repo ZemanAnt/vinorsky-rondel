@@ -73,6 +73,13 @@ function build(m,x,y,z,L,W,api){
   beam([u,wall,-W/2],[u,wall,W/2],.085);
  }
  beam([-L/2-.4,ridge,0],[L/2+.4,ridge,0],.12,.10);
+ // Hypothetical roof purlins and diagonal bracing.
+ for(const sign of [-1,1]){
+ for(const t of [.32,.66]){const v=sign*W/2*t,h=ridge-(ridge-wall)*t;beam([-L/2-.2,h,v],[L/2+.2,h,v],.065,.055);}
+ for(const u of [-L/2+.2,L/2-.2]){const dir=u<0?1:-1;beam([u,wall-.72,sign*W/2],[u+dir*.85,wall,sign*W/2],.055,.045);}
+ for(let i=0;i<Math.ceil(L/.42);i++){const u=-L/2+i*.42;if(sign===1&&Math.abs(u-door)<half+.25)continue;const h=.16+.18*hash(i,120);for(let j=0;j<3;j++){const v=sign*(W/2+.023+j*.004);beam([u,.04+j*.055,v],[Math.min(u+.29,L/2),Math.min(h,.11+j*.055),v],.012,.009);}}
+ }
+
  const eave=W/2+.53, span=L+.9;
  for(let sign of [-1,1]){
   const roof=(u,t,extra=0)=>[u,ridge+.12-(ridge-wall+.20)*t+extra,sign*eave*t];
@@ -93,5 +100,5 @@ function build(m,x,y,z,L,W,api){
   panel([u,ridge+.24,0],[u+.18,ridge+.24,0],[u+.18,ridge+.18,.21],[u,ridge+.18,.21],tint(straw,.85+.3*hash(i,45)),9);
  }
 }
-global.VinorSettlement={layout,build};
+global.VinorSettlement={layout,build,version:'3.2.0'};
 })(window);
