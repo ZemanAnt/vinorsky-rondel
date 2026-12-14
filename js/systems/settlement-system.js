@@ -4,7 +4,7 @@
 const layout=[[-55,-13,15,5.6],[-69,-27,13,5.2],[-47,-30,10,4.7]];
 function build(m,x,y,z,L,W,api){
  const {rgb,tint,limb,box}=api, wall=2.2,ridge=4.5;
- const wood=rgb('806044'),clay=rgb('bca17d'),straw=rgb('b49b5c'),dark=rgb('4d3a26');
+ const wood=rgb('695039'),clay=rgb('a98b66'),straw=rgb('9e884e'),dark=rgb('4d3a26');
  const A=(u,v,w)=>[x+u,y+v,z+w];
  const beam=(a,b,r=.075,r2=r)=>limb(m,A(...a),A(...b),r,r2,wood,7,1);
  const panel=(a,b,c,d,col=clay,k=2)=>m.quad(A(...a),A(...b),A(...c),A(...d),col,k);
@@ -17,13 +17,13 @@ function build(m,x,y,z,L,W,api){
    const segments=sign===1?[[a,Math.min(b,door-half)],[Math.max(a,door+half),b]]:[[a,b]];
    for(const [lo,hi] of segments){if(hi<=lo)continue;
     for(let j=0;j<8;j++){
-     let h0=j*wall/8,h1=(j+1)*wall/8,offset=sign*(.012+.014*hash(i,j));
-     panel([lo,h0,zz+offset],[hi,h0,zz+offset],[hi,h1,zz+offset],[lo,h1,zz+offset],tint(clay,.87+.23*hash(i,j)));
+     let h0=j*wall/8,h1=(j+1)*wall/8,offset=sign*(.012+.006*hash(i,j));
+     panel([lo,h0,zz+offset],[hi,h0,zz+offset],[hi,h1,zz+offset],[lo,h1,zz+offset],tint(clay,(.77+.22*hash(i,j))*(.82+.18*Math.min(1,h0/.65))));
     }
    }
    if(sign===1&&b>door-half&&a<door+half)panel([Math.max(a,door-half),1.83,zz],[Math.min(b,door+half),1.83,zz],[Math.min(b,door+half),wall,zz],[Math.max(a,door-half),wall,zz]);
   }
-  for(let u=-L/2;u<=L/2+.001;u+=L/Math.ceil(L/1.35)){if(sign===1&&Math.abs(u-door)<half+.09)continue;beam([u,0,zz],[u,wall+.06,zz],.11,.085);}
+  for(let u=-L/2;u<=L/2+.001;u+=L/Math.ceil(L/2.5)){if(sign===1&&Math.abs(u-door)<half+.09)continue;beam([u,0,zz-sign*.045],[u,wall+.06,zz-sign*.045],.085,.065);}
   beam([-L/2,wall,zz],[L/2,wall,zz],.105);
  }
  for(let sign of [-1,1]){
@@ -34,6 +34,16 @@ function build(m,x,y,z,L,W,api){
  }
  for(let u of [door-half,door+half])beam([u,0,W/2+.035],[u,1.93,W/2+.035],.11);
  beam([door-half,1.88,W/2+.035],[door+half,1.88,W/2+.035],.095);
+ // Hypothetical entrance threshold and sheltered work surface.
+ beam([door-half, .06,W/2],[door+half,.06,W/2],.065);
+ for(let sign of [-1,1]){
+ const zz=sign*(W/2+.018);
+ for(let i=0;i<Math.ceil(L/.35);i++){
+ const u=-L/2+i*.35;if(sign===1&&Math.abs(u-door)<half+.25)continue;
+ const h=.12+.15*hash(i,61);
+ panel([u,.015,zz],[Math.min(u+.35,L/2),.015,zz],[Math.min(u+.35,L/2),h,zz],[u,h,zz],tint(clay,.65+.12*hash(i,62)),2);
+ }
+ }
  // Open entrance; dark interior floor, not a painted black door.
  box(m,x,y-.045,z,L-.14,.045,W-.12,dark,2);
  for(let u=-L/2;u<=L/2+.001;u+=L/Math.ceil(L/1.55)){
@@ -47,12 +57,13 @@ function build(m,x,y,z,L,W,api){
   const roof=(u,t,extra=0)=>[u,ridge+.12-(ridge-wall+.20)*t+extra,sign*eave*t];
   panel(roof(-span/2,0),roof(span/2,0),roof(span/2,1),roof(-span/2,1),tint(straw,.85),4);
   // Overlapping thatch courses, varying bundle widths and irregular eaves.
-  const rows=12, cols=Math.ceil(span/.16);
+  const rows=9, cols=Math.ceil(span/.19);
   for(let j=rows-1;j>=0;j--)for(let i=0;i<cols;i++){
-   const u=-span/2+i*span/cols,u1=u+span/cols+.018,t0=j/rows,t1=Math.min(1.035,(j+1.6)/rows),h=.035+.02*hash(i,j);
-   const col=tint(straw,.73+.43*hash(i,j+13));
+   const u=-span/2+i*span/cols,u1=u+span/cols+.018,t0=j/rows,t1=Math.min(1.035+.022*(hash(i,90)-.5),(j+1.6)/rows),h=.035+.02*hash(i,j);
+   const col=tint(straw,.78+.27*hash(i,j+13)+.08*Math.sin(i*.27+j*.8));
    panel(roof(u,t0,h),roof(u1,t0,h),roof(u1,t1,h+.015),roof(u,t1,h+.015),col,4);
-   if(i%2===0){const mid=u+.045;m.tri(A(...roof(mid,t0,h+.012)),A(...roof(mid+.025,t1,h+.024)),A(...roof(mid-.018,t1,h+.024)),tint(col,1.13),4)}
+   for(let f=0;f<3;f++){const mid=u+.025+f*.048,shift=(hash(i*3+f,j)-.5)*.045; m.tri(A(...roof(mid,t0,h+.012)),A(...roof(mid+shift+.009,t1,h+.024)),A(...roof(mid+shift-.009,t1,h+.024)),tint(col,.85+.25*hash(i*3+f,j+5)),4)}
+   if(j===rows-1){const end=1.015+.025*hash(i,71);panel(roof(u,.985,h),roof(u1,.985,h),roof(u1,end,h-.035),roof(u,end,h-.035),tint(col,.78),4);}
   }
  }
  for(let i=0;i<Math.ceil(span/.17);i++){
