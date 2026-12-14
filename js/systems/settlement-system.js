@@ -44,6 +44,27 @@ function build(m,x,y,z,L,W,api){
  panel([u,.015,zz],[Math.min(u+.35,L/2),.015,zz],[Math.min(u+.35,L/2),h,zz],[u,h,zz],tint(clay,.65+.12*hash(i,62)),2);
  }
  }
+ // Hypothetical domestic furnishings; all dimensions in metres.
+ const earth=rgb('70543b'),pottery=rgb('946344'),ash=rgb('51483b');
+ function vessel(u,v,r,h){
+ const rings=[[0,.48],[.12,.78],[.48,1],[.8,.85],[1,.65]];
+ for(let j=0;j<rings.length-1;j++)for(let i=0;i<16;i++){
+ const a=i*Math.PI/8,b=(i+1)*Math.PI/8;
+ const p=(k,t)=>[u+Math.cos(t)*r*rings[k][1],rings[k][0]*h,v+Math.sin(t)*r*rings[k][1]];
+ panel(p(j,a),p(j,b),p(j+1,b),p(j+1,a),tint(pottery,.84+.24*hash(i,j+72)),2);
+ }
+ for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;panel([u+Math.cos(a)*r*.65,h,v+Math.sin(a)*r*.65],[u+Math.cos(b)*r*.65,h,v+Math.sin(b)*r*.65],[u+Math.cos(b)*r*.52,h-.035,v+Math.sin(b)*r*.52],[u+Math.cos(a)*r*.52,h-.035,v+Math.sin(a)*r*.52],dark,2);}
+ }
+ const hearthX=L*.16;
+ for(let i=0;i<20;i++){const a=i*Math.PI/10,b=(i+1)*Math.PI/10;m.tri(A(hearthX,.018,0),A(hearthX+.57*Math.cos(a),.018,.43*Math.sin(a)),A(hearthX+.57*Math.cos(b),.018,.43*Math.sin(b)),tint(ash,.8+.3*hash(i,82)),2,[0,1,0]);}
+ for(let i=0;i<5;i++)vessel(-L*.32+i*.52,-W/2+.55,.16+.09*hash(i,83),.32+.25*hash(i,84));
+ for(let side of [-1,1]){
+ const v=side*(W/2-.65),u=L*.32;
+ box(m,x+u,y+.33,z+v,1.8,.09,.55,wood,1);
+ for(let d of [-.7,.7])for(let w of [-.18,.18])beam([u+d,0,v+w],[u+d,.33,v+w],.055);
+ }
+ for(let i=0;i<5;i++){const u=-L*.3+i*.14;beam([u,.12,-W/2-.55],[u+.7,.12,-W/2-.55],.065);}
+ vessel(door+.9,W/2+.65,.22,.38);
  // Open entrance; dark interior floor, not a painted black door.
  box(m,x,y-.045,z,L-.14,.045,W-.12,dark,2);
  for(let u=-L/2;u<=L/2+.001;u+=L/Math.ceil(L/1.55)){
