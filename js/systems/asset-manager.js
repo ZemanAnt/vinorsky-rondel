@@ -48,7 +48,11 @@ class AssetManager{
  }
  async load(spec){
   await ensureLoader(this.B);let bytes;
-  try{bytes=await this.fetchGLB(spec.local)}catch(e){if(!this.allowRemote()||this.dead)throw e;bytes=await this.fetchGLB(spec.remote)}
+  let cache=null;try{cache=await global.caches?.open('vinor-botanical-v1')}catch(e){}
+  try{bytes=await this.fetchGLB(spec.local)}catch(localError){
+   try{const hit=await cache?.match(spec.remote);if(hit){bytes=await hit.arrayBuffer();validateGLB(bytes);}}catch(e){bytes=null;try{await cache?.delete(spec.remote)}catch(e){}}
+   if(!bytes){if(!this.allowRemote()||this.dead)throw localError;bytes=await this.fetchGLB(spec.remote);try{await cache?.put(spec.remote,new Response(bytes,{headers:{'Content-Type':'model/gltf-binary'}}))}catch(e){}}
+  }
   if(this.dead)throw Error('Scéna uvolněna');
   const file=new File([bytes],spec.key+'.glb',{type:'model/gltf-binary'});
   const c=await this.B.SceneLoader.LoadAssetContainerAsync('',file,this.scene,undefined,'.glb');
