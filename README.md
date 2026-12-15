@@ -1,6 +1,6 @@
 # Vinořský rondel – Mapová archeologie
 
-Interaktivní rekonstrukce 2.8.0, experimentální Babylon.js 8.0.0 a záložní WebGL. Archeologický půdorys a krajina jsou pracovní rekonstrukcí, nikoli geodeticky ověřeným modelem. Astronomické výsledky jsou orientační.
+Interaktivní rekonstrukce 3.12.1, experimentální Babylon.js 8.0.0 a záložní WebGL. Archeologický půdorys a krajina jsou pracovní rekonstrukcí, nikoli geodeticky ověřeným modelem. Astronomické výsledky jsou orientační.
 
 ## GitHub Pages
 1. Založte veřejný repozitář `vinorsky-rondel` s větví `main`.

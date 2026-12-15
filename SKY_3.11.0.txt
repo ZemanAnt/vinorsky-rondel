@@ -1,0 +1,23 @@
+Vinořský rondel v3.11.0 – stíny mraků a horizont (původní WebGL engine)
+
+Stíny mraků
+- Terén, stromy, keře, tráva i pole dostávají stín ze stejného pole mraků, které kreslí
+  obloha. Mraky se promítají podle směru slunce, takže stíny putují spolu s mraky.
+- Síla stínu se řídí posuvníkem oblačnosti (a počasím); při vypnuté atmosféře a v noci
+  se nepočítají.
+
+Horizont
+- Původní plochý pruh z obrázku horizon.webp nahradila procedurální krajina ve shaderu
+  oblohy: 4 vrstvy pahorků a lesů v rostoucí vzdálenosti. Každá vzdálenější vrstva víc modrá
+  a slévá se s oblohou, nejbližší má zubatou siluetu korun.
+- Na nejbližších dvou vrstvách jsou skvrny stínů od mraků.
+- Pod horizontem je vzdálená rovina s mozaikou lesa a luk, s oparem podle vzdálenosti.
+- Volba "Vzdálená krajina" ji zapíná a vypíná jako dřív. Obrázek horizon.webp se už nepoužívá.
+
+Opar a mlha
+- Celková mlha geometrie zeslabena zhruba na polovinu a zneutrálněna (méně modrá).
+  Na 500 m je dnes opar zhruba 15–20 % místo dřívějších asi 40 %, takže okraj lesa
+  už nepůsobí mléčně a nevzniká bledý pás "jezera" za lesem.
+
+Výkon: v rámci šumu měření beze změny proti v3.10.0.
+Babylon.js: změny se týkají jen původního WebGL enginu.

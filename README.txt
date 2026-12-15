@@ -1,4 +1,4 @@
-Vinořský rondel 2.0.1 – Engine Stability
+Vinořský rondel 3.12.1 – Memory & Stability Fix
 
 Rozbalte ZIP. Windows: INSTALACE.bat (Node.js LTS, připojení k internetu).
 Alternativně npm install --ignore-scripts a npm run prepare-engine.

@@ -1,0 +1,24 @@
+Vinořský rondel v3.7.0 – realistická vegetace (původní WebGL engine)
+
+Co se změnilo
+- Nový modul js/systems/foliage-system.js nahrazuje "kuličkové" koruny a keře.
+- Stromy (dub, lípa, líska) se generují rekurzivním větvením: kmen s kořenovými náběhy,
+  hlavní větve, vedlejší větve a větvičky, s hladkými normálami a mechem na severní straně kmene.
+- Listí tvoří listové karty s průhlednou maskou. Atlas listů (dub, lípa, líska, hustý shluk)
+  se kreslí za běhu do textury 1024×1024, takže nejsou potřeba žádné externí soubory.
+- Osvětlení listí: sférické normály koruny, zastínění vnitřku koruny (AO), měkké "wrap" světlo,
+  prosvítání listů proti slunci, oboustranné listy.
+- Stínová mapa respektuje průhlednost listů, takže stíny pod stromy jsou skvrnité.
+- Vítr: listové karty se pohupují, vnější listy výrazněji než vnitřní.
+- Keře: více prutů a husté listové karty; obzorový les: siluety z karet místo elipsoidů.
+- LOD: vzdálené stromy (>85 m, vysoká kvalita >125 m) vynechávají jemné větvičky.
+- Roční období (podzim/zima) dál přebarvují listí stejně jako dřív.
+- Babylon.js: listové karty dostávají alfa-testovaný materiál se stejným atlasem (neověřeno vizuálně).
+- Pokud modul chybí, použije se původní geometrie (createTreesLegacy).
+
+Ověření
+- Headless Chrome (SwiftShader, WebGL 2): scéna se vykreslí bez chyb shaderů, GL 0.
+- Počet viditelných trojúhelníků v pohledu Krajina je srovnatelný s v3.6.1.
+- Rozmístění stromů je jiné než ve v3.6.1 (jiná posloupnost náhodných čísel), pravidla
+  vyloučených zón (rondel, pole, cesty, osada) zůstávají stejná.
+- Vegetace je ilustrační, nejde o paleobotanickou rekonstrukci.

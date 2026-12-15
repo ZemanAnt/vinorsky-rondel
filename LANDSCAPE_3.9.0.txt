@@ -1,0 +1,22 @@
+Vinořský rondel v3.9.0 – louka a pole (původní WebGL engine)
+
+Louka (body 3 z hodnocení krajiny)
+- Tráva je z hustých přízemních karet s průhlednou maskou místo jednotlivých trojúhelníkových stébel.
+- Atlas listů rozšířen na 4×2 dlaždice (2048×1024): drn, kvetoucí louka (pryskyřník, řebříček,
+  chrpa, zvonek, kopretina, jetel), obilí (dvouzrnka s klasy a osinami), vysoká tráva s latami.
+- Louka sahá v kruhu až k okraji lesa a směrem k němu plynule řídne (dřív ostrý čtverec ±79 m).
+- Kvetoucí skvrny tam, kde je louka bohatší; vysoká tráva na okrajích příkopů, u lesa a pod stromy.
+- Kolem domů plynule řidší, ušlapaná plocha místo ostrého obdélníku.
+- Půda pod loukou je zblízka tmavší, takže mezery vypadají jako nižší porost.
+- Tráva se ve větru pohybuje jen ve vrcholcích, u země stojí.
+
+Pole (bod 4)
+- Pole se kreslí přesně ve shaderu (ne po 4m mřížce terénu): brázdy po 0,7 m se světlem i stínem.
+- Každé pole má tři pruhy v různém stavu: zoraná půda / mladé osení v řádcích / zralé obilí.
+- Mezi pruhy travnaté meze, na okrajích pole plevel a vysoká tráva.
+- Zralé obilí a mladé osení jako geometrie v řádcích po hřebenech brázd.
+- Pařezy po mýcení (část ohořelých) na polích i na pastvině u okraje lesa.
+- Vše se skrývá spolu s volbou "Osada a pole".
+
+Výkon (vysoká kvalita, pohled Krajina, SwiftShader): cca 1,65 mil. viditelných trojúhelníků
+(v3.8.0: 1,73 mil.) – stébla nahradily levnější karty. Babylon.js brázdy ve shaderu nemá.

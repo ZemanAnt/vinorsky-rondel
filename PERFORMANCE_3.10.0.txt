@@ -1,0 +1,27 @@
+Vinořský rondel v3.10.0 – optimalizace výkonu (původní WebGL engine)
+
+Co se změnilo
+1) Ořez stromů celým zorným jehlanem kamery (dřív jen "za kamerou").
+2) Detail stromů v samostatné části bufferu: jemné větvičky stromů (do 125/85 m), pruty keřů
+   (do 45 m) a křížové karty lesních korun (do 140 m). Viditelné rozsahy se slučují do
+   souvislých volání vykreslení místo tisíců malých.
+3) Tráva rozdělena do dlaždic 16×16 m: ořez zorným polem a plynulé řídnutí do dálky
+   (vysoká kvalita: plná hustota do 40 m, nejméně 30 % do 160 m).
+4) Stínové mapy: do blízké (18 m) i celkové (55 m) stínové mapy jdou jen stromy, které
+   leží v jejím výřezu, a bez jemných větviček. Blízká stínová mapa se přepočítává při
+   každém pohybu kamery, takže úspora je průběžná.
+5) Pixelový shader: listí a tráva mají vlastní zkrácenou větev (stejné světlo, prosvítání,
+   mlha a tónování, ale bez materiálového šumu, triplanárních textur a mikroreliéfu),
+   stín s 3×3 vzorky místo 5×5. Terén: levnější dvouoktávový šum a lesní hrabanka se
+   počítá jen tam, kde je.
+
+Měření (headless Chrome, softwarový renderer SwiftShader, vysoká kvalita, 1100×700 –
+slouží jako relativní srovnání, na GPU budou absolutní čísla jiná):
+  pohled            fps před → po      viditelné vrcholy stromů před → po
+  Krajina           0,50 → 0,97        2,10 mil. → 0,88 mil.
+  Louka (zblízka)   0,62 → 1,01        1,25 mil. → 0,43 mil.
+  Okraj lesa        0,77 → 1,42        1,41 mil. → 0,51 mil.
+
+Poznámky
+- V režimu Babylon.js se detail stromů neodděluje (kvůli náhradě stromů GLB modely).
+- Mobilní kvalitu jsem neměřil; používá kratší vzdálenosti LOD a menší hustotu trávy.

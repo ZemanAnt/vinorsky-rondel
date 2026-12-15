@@ -1,0 +1,2 @@
+3.12.1 – Memory & Stability Fix
+Float32 growable mesh storage and meadow cells; bulk append; bounded alternate HDR target (4M combined pixels); validated dynamic resolution; obsolete horizon image request removed; old nested ZIP removed. Original assets retained. Runtime GPU verification pending.

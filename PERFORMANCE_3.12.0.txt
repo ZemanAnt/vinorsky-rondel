@@ -1,0 +1,23 @@
+Vinořský rondel v3.12.0 – plynulejší chod (původní WebGL engine)
+
+1) Dynamické rozlišení při pohybu kamery
+- Když při pohybu (otáčení, přibližování, chůze, průlet) klesne snímková frekvence
+  pod zhruba 33 fps, rozlišení vykreslování se postupně sníží po 10 %, nejvýše na 60 %.
+  Když je rezerva (nad zhruba 55 fps), zase se zvýší.
+- Jakmile se kamera zastaví (asi po 0,45 s), vykreslí se snímek v plném rozlišení –
+  statický obraz i snímky obrazovky zůstávají ostré.
+- Vypínač: Atmosféra a kvalita → "Dynamické rozlišení při pohybu".
+- Měření (SwiftShader, vysoká kvalita, nepřetržité otáčení kamerou):
+  1,00 fps na plném rozlišení → 1,56 fps při 60 % (+56 %).
+  Na skutečném GPU, hlavně u displejů s vysokou hustotou pixelů, je efekt obvykle větší,
+  protože vysoká kvalita kreslí až v 1,8násobku rozlišení.
+
+2) Blízká stínová mapa (18 m kolem kamery)
+- Dřív se přepočítávala po každém posunu kamery o 1,8 cm (při chůzi v každém snímku,
+  pokaždé terén + palisády + osada ≈ 570 tisíc trojúhelníků). Teď se přepočítá až po
+  posunu o 0,84 m, zarovnaném na texely stínové mapy, takže stíny se nechvějí.
+
+Zjištěno a ponecháno
+- Paměť JS po startu: 19 MB (žádný únik). Při generování geometrie vzniká dočasně až
+  ~900 MB odpadu, který prohlížeč uklidí.
+- Start (SwiftShader): stromy 2,0 s, terén 0,7 s, tráva 0,5 s, osada 0,2 s.

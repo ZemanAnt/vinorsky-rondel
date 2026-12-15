@@ -1,0 +1,22 @@
+Vinořský rondel v3.8.0 – ekologická krajina (původní WebGL engine)
+
+1) Rozmístění vegetace (js/systems/foliage-system.js → layout)
+- Mýtina kolem sídla s nepravidelným okrajem lesa (poloměr cca 104–160 m).
+- Okraj lesa: detailní stromy (dub, lípa, líska) mírně nakloněné ke světlu, do mýtiny.
+- Keřový lem 10 m před okrajem lesa, hustší u hrany.
+- Lesní interiér za okrajem: zjednodušené koruny (zapíná se volbou "Vzdálené lesní pásy"),
+  vnější hranice je zaoblená a nepravidelná.
+- Háje v pastvině (2–4 podle kvality), každý s keřovým lemem.
+- Solitéry: staré duby a lípy na pastvě (5–10), někdy s keřem u paty.
+- Roztroušené keře v pastvině, více směrem k okraji lesa.
+- Vyloučené zóny (rondel, pole, osada, vstupy, cesty) se respektují s odstupem.
+
+2) Terén
+- Mapa korun 512×512 m (1 m/px) jako textura: zastínění pod korunami + maska lesní půdy.
+- Pod stromy a v lese: hrabanka (hnědá) s mechovými skvrnami, tlumené okolní světlo.
+- Louka: vícestupňová barevná variabilita (sušší žlutavá, svěží, tmavší místa, jetelové skvrny).
+- Tráva se pod hustými korunami negeneruje.
+- Vzdálená krajina za lesem má tmavě zelený tón lesního porostu.
+
+Výkon (vysoká kvalita, pohled Krajina, SwiftShader): cca 1,73 mil. viditelných trojúhelníků
+(v3.7.0: 1,43 mil.). Babylon.js mapu korun nepoužívá. Ilustrační rekonstrukce, ne paleobotanický model.
